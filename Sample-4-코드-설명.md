@@ -91,4 +91,35 @@ public class Member {
 * 식별자 @Id 추가
 * Company Entity와 연관관계를 매핑하기 위해 @ManyToOne으로 Company 필드를 추가함(조회시 Company.name 속성 사용)
 
+## Member.java
 
+```java
+@Entity
+@Table(name = "company")
+@Getter
+public class Company {
+	
+	@Id
+	private long id;
+	
+	private String name;
+	
+}
+```
+
+## MemberDTO.java
+
+```java
+@Data
+public class MemberDTO {
+	
+	private long id;
+	
+	private String Name;
+	
+	private int age;
+	
+	private String CompanyName;
+	
+}
+```
