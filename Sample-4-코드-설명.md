@@ -1,4 +1,5 @@
-# Sample4Controller
+## Sample4Controller
+
 ```java
 @RestController
 @AllArgsConstructor
@@ -13,3 +14,5 @@ public class Sample4Controller {
 
 }
 ```
+
+* Restful API를 제공하고 결과를 Json형태로 response 하기 위해 @RestController 어노테이션 사용
