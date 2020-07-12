@@ -55,3 +55,40 @@ public class Sample4Service {
 * 전체 조회를 위해 JpaRepository의 기본 API인 findAll()을 사용
 * 이때, 영속성이 부여된 Member Entity의 List 형태로 결과가 반환되는데 Controller로 전달할때는 안전하게 별도 객체인 DTO로 전환하여 리턴함
 * 전환 로직은 stream을 사용하여 구현
+
+## Sample4Repository.java
+
+```java
+public interface Sample4Repository extends JpaRepository<Member, Long>{
+
+}
+```
+
+## Member.java
+
+```java
+@Entity
+@Table(name = "member")
+@Getter
+public class Member {
+	
+	@Id
+	private long id;
+	
+	private String name;
+	
+	private int age;
+	
+	@ManyToOne
+	@JoinColumn(name = "company_id")
+	private Company company;
+	
+}
+```
+
+* JPA Entity임을 알리기 위해 @Entity 어노테이션과 DB 테이블과 매핑하기 위한 @Table 어노테이션 추가
+* Entity는 영속성이 부여된 객체임으로 불변객체로 사용하기 위해 Setter는 정의하지 않고 Getter만 정의함
+* 식별자 @Id 추가
+* Company Entity와 연관관계를 매핑하기 위해 @ManyToOne으로 Company 필드를 추가함(조회시 Company.name 속성 사용)
+
+
